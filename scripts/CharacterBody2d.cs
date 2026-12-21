@@ -21,6 +21,10 @@ public partial class CharacterBody2d : CharacterBody2D
 		{
 			velocity.Y = JumpVelocity;
 		}
+		if (Input.IsActionJustPressed("Action") && IsOnFloor())
+		{
+			GD.Print("Action pressed");
+		}
 
 		// Get the input direction and handle the movement/deceleration.
 		// As good practice, you should replace UI actions with custom gameplay actions.
