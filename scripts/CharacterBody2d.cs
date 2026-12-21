@@ -23,7 +23,7 @@ public partial class CharacterBody2d : CharacterBody2D
 		}
 		if (Input.IsActionJustPressed("Action") && IsOnFloor())
 		{
-			GD.Print("Action pressed");
+			GD.Print("asdasdsaasd pressed");
 		}
 
 		// Get the input direction and handle the movement/deceleration.
