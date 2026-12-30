@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://b0703s575kbkg"]
+
+[ext_resource type="Script" uid="uid://daujektdgvgof" path="res://scripts/Enemy.cs" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://wvy343xqlr7k" path="res://sprites/Zombie_JE5_BE2.png" id="2_4ra3w"]
+
+[sub_resource type="Animation" id="Animation_5uy6h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+resource_name = "take_damage"
+length = 0.25
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(0, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 0.6745098), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.25),
+"transitions": PackedFloat32Array(0.5, 2, 0.5),
+"update": 0,
+"values": [0.0, 0.02617993877991494, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xwavj"]
+_data = {
+&"RESET": SubResource("Animation_5uy6h"),
+&"take_damage": SubResource("Animation_c4w8v")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nenq2"]
+size = Vector2(350, 600)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=73426305]
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=543801456]
+texture = ExtResource("2_4ra3w")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=881626921]
+libraries/ = SubResource("AnimationLibrary_xwavj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=24969493]
+shape = SubResource("RectangleShape2D_nenq2")
